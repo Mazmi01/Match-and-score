@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Match &amp; Score</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-bg"></div>
+
+    <main class="page">
+      <section id="landing" class="landing card">
+        <div class="brand-block">
+          <div class="brand-kicker">Party Game</div>
+          <h1>Match &amp; Score</h1>
+          <p>
+            Submit prompts, answer anonymously, then match each answer to the correct player.
+          </p>
+        </div>
+
+        <div class="tab-row">
+          <button class="tab-btn active" data-tab="create">Create room</button>
+          <button class="tab-btn" data-tab="join">Join room</button>
+        </div>
+
+        <form id="create-form" class="stack form-panel active">
+          <label>
+            <span>Your name</span>
+            <input id="create-name" maxlength="20" autocomplete="nickname" placeholder="Alex" required />
+          </label>
+          <button class="primary-btn" type="submit">Create room</button>
+        </form>
+
+        <form id="join-form" class="stack form-panel">
+          <label>
+            <span>Your name</span>
+            <input id="join-name" maxlength="20" autocomplete="nickname" placeholder="Alex" required />
+          </label>
+          <label>
+            <span>Room code</span>
+            <input id="join-code" maxlength="4" autocomplete="one-time-code" placeholder="ABCD" required />
+          </label>
+          <button class="primary-btn" type="submit">Join room</button>
+        </form>
+
+        <p id="landing-error" class="error-text"></p>
+      </section>
+
+      <section id="game-shell" class="game-shell hidden">
+        <header class="topbar card">
+          <div>
+            <div class="brand-kicker">Room</div>
+            <div class="room-line">
+              <h2 id="room-code">----</h2>
+              <button id="copy-room-code" class="ghost-btn small-btn" type="button">Copy</button>
+            </div>
+          </div>
+
+          <div class="topbar-center">
+            <div id="phase-pill" class="phase-pill">Lobby</div>
+            <div id="status-text" class="status-text">Waiting for players.</div>
+          </div>
+
+          <div class="topbar-right">
+            <div class="timer-block">
+              <span class="label-light">Time</span>
+              <strong id="countdown">--</strong>
+            </div>
+            <button id="leave-room" class="ghost-btn" type="button">Leave</button>
+          </div>
+        </header>
+
+        <div class="board-grid">
+          <aside class="sidebar stack">
+            <section class="card">
+              <div class="section-head">
+                <div>
+                  <h3>Scoreboard</h3>
+                  <p class="muted">Always visible</p>
+                </div>
+                <div id="prompts-available" class="mini-badge">0 prompts</div>
+              </div>
+              <div id="scoreboard" class="score-list"></div>
+            </section>
+
+            <section id="host-controls" class="card hidden">
+              <div class="section-head">
+                <div>
+                  <h3>Host controls</h3>
+                  <p class="muted">Round flow and settings</p>
+                </div>
+              </div>
+
+              <div class="host-settings-grid">
+                <label>
+                  <span>Submission timer</span>
+                  <input id="submission-timer" type="number" min="0" max="300" step="5" />
+                  <small>0 = manual end</small>
+                </label>
+                <label>
+                  <span>Matching timer</span>
+                  <input id="match-timer" type="number" min="15" max="300" step="5" />
+                  <small>15–300 sec</small>
+                </label>
+              </div>
+
+              <div class="host-action-row">
+                <button id="save-settings" class="ghost-btn" type="button">Save settings</button>
+                <button id="host-main-action" class="primary-btn" type="button">Start round</button>
+              </div>
+            </section>
+          </aside>
+
+          <section class="main-panel stack">
+            <section class="card phase-card">
+              <div class="section-head wide-head">
+                <div>
+                  <h3 id="phase-title">Lobby</h3>
+                  <p id="phase-subtitle" class="muted">Players can join now.</p>
+                </div>
+              </div>
+
+              <div id="phase-content" class="phase-content"></div>
+            </section>
+
+            <section id="results-panel" class="card hidden">
+              <div class="section-head">
+                <div>
+                  <h3>Round results</h3>
+                  <p class="muted">Correct matches and points gained</p>
+                </div>
+              </div>
+              <div id="results-content" class="stack"></div>
+            </section>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
